@@ -1,0 +1,60 @@
+{
+  "teachers": [
+    {
+      "id": 1,
+      "firstname": "Nurillo",
+      "lastname": "Suyunboyev",
+      "email": "nurillo@gmail.com",
+      "phone": "+998994683603",
+      "stack": "Frontend"
+    },
+    {
+      "id": 2,
+      "firstname": "Begzod",
+      "lastname": "Muxtorov",
+      "email": "begzod@gmail.com",
+      "phone": "+998994441306",
+      "stack": "Flutter"
+    },
+    {
+      "id": 3,
+      "firstname": "Asad",
+      "lastname": "O'lmasov",
+      "email": "asad@gmail.com",
+      "phone": "+998990085968",
+      "stack": "SMM"
+    },
+    {
+      "id": 4,
+      "firstname": "Jasur",
+      "lastname": "Karimov",
+      "email": "jasur@gmail.com",
+      "phone": "+998901234567",
+      "stack": "Frontend"
+    },
+    {
+      "id": 5,
+      "firstname": "Dilshod",
+      "lastname": "Raxmonov",
+      "email": "dilshod@gmail.com",
+      "phone": "+998933456789",
+      "stack": "Flutter"
+    },
+    {
+      "id": 6,
+      "firstname": "Aziza",
+      "lastname": "Ismoilova",
+      "email": "aziza@gmail.com",
+      "phone": "+998977654321",
+      "stack": "SMM"
+    },
+    {
+      "id": 7,
+      "firstname": "Muhammad",
+      "lastname": "Aliyev",
+      "email": "muhammad@gmail.com",
+      "phone": "+998991112233",
+      "stack": "Frontend"
+    }
+  ]
+}

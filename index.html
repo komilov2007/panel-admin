@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | Teachers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="flex min-h-screen font-sans">
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-purple-700 text-white p-6">
+      <h1 class="text-2xl font-bold mb-10">Admin</h1>
+      <ul class="space-y-4 text-lg">
+        <li class="text-yellow-300 font-semibold">Teachers</li>
+        <li>Students</li>
+        <li>Stacks</li>
+      </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="flex-1 p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Teachers</h2>
+        <button
+          id="createBtn"
+          class="bg-purple-600 text-white px-4 py-2 rounded"
+        >
+          Create
+        </button>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="flex gap-4 mb-6">
+        <input
+          id="search"
+          class="border px-4 py-2 w-64"
+          placeholder="Searching..."
+        />
+        <select id="stack" class="border px-4 py-2">
+          <option value="all">All</option>
+          <option value="Frontend">Frontend</option>
+          <option value="Flutter">Flutter</option>
+          <option value="SMM">SMM</option>
+        </select>
+      </div>
+
+      <!-- TABLE -->
+      <table class="w-full border-collapse">
+        <thead>
+          <tr class="border-b text-left">
+            <th>ID</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Stack</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Rowlar TypeScript orqali keladi -->
+        </tbody>
+      </table>
+    </main>
+
+    <!-- Edit/Create Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center"
+    >
+      <div class="bg-white p-6 rounded shadow w-96">
+        <h3 id="modalTitle" class="text-xl font-bold mb-4">Edit Teacher</h3>
+        <form id="modalForm" class="flex flex-col gap-3">
+          <input
+            type="text"
+            id="firstname"
+            placeholder="Firstname"
+            class="border px-2 py-1 rounded"
+            required
+          />
+          <input
+            type="text"
+            id="lastname"
+            placeholder="Lastname"
+            class="border px-2 py-1 rounded"
+            required
+          />
+          <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            class="border px-2 py-1 rounded"
+            required
+          />
+          <input
+            type="text"
+            id="phone"
+            placeholder="Phone"
+            class="border px-2 py-1 rounded"
+            required
+          />
+          <select id="stackInput" class="border px-2 py-1 rounded" required>
+            <option value="Frontend">Frontend</option>
+            <option value="Flutter">Flutter</option>
+            <option value="SMM">SMM</option>
+          </select>
+          <div class="flex justify-end gap-2 mt-2">
+            <button
+              type="button"
+              id="cancelBtn"
+              class="px-4 py-2 border rounded"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 bg-purple-600 text-white rounded"
+            >
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

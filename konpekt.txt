@@ -1,0 +1,99 @@
+
+===== TYPES (Advanced) =====
+Type faqat bitta joyda ishlatiladi, lekin interface extend qilinadi Type vs Interface farqlari bir nechta joylarda aytiladi qaysi qachon ishlatiladi
+Type bilan union | ishlatiladi, interface bilan emas Type bilan primitive type, interface bilan object
+Type bilan literal type ishlaydi type Id = number | string;
+Misol:
+===== OBJECT TYPES =====
+type User = {
+  id: number;
+  name: string;
+  age?: number;
+  isActive: boolean;};
+type Product = {
+type bilan readonly
+  readonly id: number;
+  title: string;
+  price: number;
+};
+===== DISCRIMINATED UNION =====
+object ichidagi bitta property orqali farqlash
+Masalan "type" orqali
+type SuccessResponse = {
+  status: "success";
+  data: string;} type ErrorResponse = {
+  status: "error";
+  message: string;
+};
+type ApiResponse = SuccessResponse | ErrorResponse;
+===== LITERAL TYPES =====
+Literal type faqat aniq qiymatlarni qabul qiladi
+type Direction = "left" | "right" | "top" | "bottom";
+let move: Direction = "left";
+===== TUPLE TYPES =====
+type UserTuple = [number, string]
+const user1: [UserTuple = 1, "Ali"]readonly tupletype Point = readonly [number, number];
+
+ ===== FUNCTION TYPES ====
+type Sum = (a: number, b: number) => number;
+const sum: Sum = (a, b) => a + b;
+===== UTILITY TYPES =====
+Partial – hamma propertylarni ixtiyoriy qiladi
+type UserPartial = Partial<User>;
+ Required – hamma propertylarni majburiy qiladitype UserRequired = Required<User>;
+ Pick – faqat kerakli propertylarni olad
+type UserName = Pick<User, "name">;
+ Omit – kerakmas propertylarni olib tashlaydi
+type UserWithoutAge = Omit<User, "age">;
+ Readonly – objectni o‘zgartirib bo‘lmaydigan qiladi
+type ReadonlyUser = Readonly<User>;
+
+ ===== GENERICS =====
+ Generic type – qayta ishlatiladigan type T – type o‘rnida ishlatiladi
+
+type Box<T> = {
+  value: T;
+};
+const numberBox: Box<number> = { value: 10 };
+const stringBox: Box<string> = { value: "Hello" };
+===== GENERIC FUNCTIONS ===
+function identity<T>(value: T): T {
+  return value;
+}
+identity<number>(10);
+identity<string>("Salom");
+ ===== GENERIC INTERFACE =====
+interface ApiResult<T> {
+  data: T;
+  error: string | null;
+}
+const result1: ApiResult<number> = {  data: 200,  error: null,};
+===== GENERIC CONSTRAINTS ====
+T faqat number yoki string bo‘lishi mumkin
+function printId<T extends number | string>(id: T) {  console.log(id);}
+TYPE ALIASES
+murakkab type yaratish
+type Status = "loading" | "success" | "error";
+type ResponseData = {
+  status: Status;
+  data?: string;
+  error?: string;};
+ INTERFACE (Advanced) 
+Interface extend qilish mumkin
+interface BaseUser {  id: number;  name: string;}
+interface Admin extends BaseUser {  role: "admin";}
+ Interface class bilan ishlaydi class UserClass implements BaseUser {  id: number;  name: string
+  constructor(id: number, name: string) {this.id = id;this.name = name;}}
+INTERSECTION TYPES 
+bir nechta typeni birlashtirish
+type A = {  a: number;};
+type B = {
+  b: string;
+};
+type C = A & B;
+ENUM
+enum Role {
+  ADMIN = "admin",
+  USER = "user",
+}
+const role: Role = Role.ADMIN;
